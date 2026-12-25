@@ -47,7 +47,7 @@ if ($showAppShell):
 <script src="<?= e(asset('js/app.js')) ?>"></script>
 <?php if (!empty($extraScripts)): ?>
   <?php foreach ((array)$extraScripts as $src): ?>
-    <script src="<?= e(asset($src)) ?>"></script>
+    <script src="<?= e(asset($src)) ?>?v=1.2"></script>
   <?php endforeach; ?>
 <?php endif; ?>
 </body>

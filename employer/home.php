@@ -89,15 +89,21 @@ include __DIR__ . '/../components/nav.php';
 
     <!-- Action Buttons -->
     <div id="swipeActions" class="hs-swipe-actions <?= empty($candidates) ? 'd-none' : '' ?>">
-      <button type="button" id="btnSwipeReject" class="hs-action-circle reject" title="Reject (Left Arrow)" aria-label="Reject candidate">
+      <button type="button" id="btnSwipeReject" class="hs-action-circle reject" title="Decline (Swipe Left / Left Arrow)" aria-label="Decline candidate">
         <i class="bi bi-x-lg"></i>
       </button>
       <button type="button" id="btnSwipeDetails" class="hs-action-circle info" title="Full Profile & CV" aria-label="View candidate details">
         <i class="bi bi-info-lg"></i>
       </button>
-      <button type="button" id="btnSwipeAccept" class="hs-action-circle accept" title="Accept (Right Arrow)" aria-label="Accept candidate">
+      <button type="button" id="btnSwipeAccept" class="hs-action-circle accept" title="Accept (Swipe Right / Right Arrow)" aria-label="Accept candidate">
         <i class="bi bi-heart-fill"></i>
       </button>
+    </div>
+
+    <div id="swipeHint" class="hs-swipe-hint <?= empty($candidates) ? 'd-none' : '' ?>">
+      <span class="text-danger"><i class="bi bi-arrow-left me-1"></i>Swipe left to Decline</span>
+      <span class="text-muted d-none d-sm-inline">Drag card or use arrow keys</span>
+      <span class="text-success">Swipe right to Accept<i class="bi bi-arrow-right ms-1"></i></span>
     </div>
 
     <div id="swipeEmpty" class="hs-card p-4 <?= empty($candidates) ? '' : 'd-none' ?>">
@@ -168,7 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
     onDetails: openDetails,
     renderCard: (c) => `
       <div class="hs-swipe-stamp like">ACCEPT</div>
-      <div class="hs-swipe-stamp nope">REJECT</div>
+      <div class="hs-swipe-stamp nope">DECLINE</div>
       <div class="hs-swipe-hero text-center">
         <img src="${esc(c.avatar_url)}" alt="${esc(c.full_name)}" class="hs-avatar hs-avatar-lg mb-2" style="border:3px solid #F26B21;">
         <h2 class="h4 fw-bold mb-0">${esc(c.full_name)}, ${c.age}</h2>

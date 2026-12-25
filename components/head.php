@@ -17,7 +17,7 @@ $csrfMeta = csrf_token();
   <?php if (!empty($useLeaflet)): ?>
   <link rel="stylesheet" href="<?= e(asset('vendor/leaflet/leaflet.css')) ?>">
   <?php endif; ?>
-  <link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>?v=1.1">
+  <link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>?v=1.2">
   <?= $extraHead ?>
 </head>
 <body>

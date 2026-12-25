@@ -77,15 +77,21 @@ include __DIR__ . '/../components/nav.php';
     <div id="swipeDeck" class="hs-swipe-deck"></div>
 
     <div id="swipeActions" class="hs-swipe-actions <?= empty($jobs) ? 'd-none' : '' ?>">
-      <button type="button" id="btnSwipeReject" class="hs-action-circle reject" title="Not interested (Left Arrow)" aria-label="Not interested">
+      <button type="button" id="btnSwipeReject" class="hs-action-circle reject" title="Decline (Swipe Left / Left Arrow)" aria-label="Decline job">
         <i class="bi bi-x-lg"></i>
       </button>
       <button type="button" id="btnSwipeDetails" class="hs-action-circle info" title="View job details" aria-label="View job details">
         <i class="bi bi-info-lg"></i>
       </button>
-      <button type="button" id="btnSwipeAccept" class="hs-action-circle accept" title="Interested (Right Arrow)" aria-label="Interested">
+      <button type="button" id="btnSwipeAccept" class="hs-action-circle accept" title="Accept (Swipe Right / Right Arrow)" aria-label="Accept job">
         <i class="bi bi-heart-fill"></i>
       </button>
+    </div>
+
+    <div id="swipeHint" class="hs-swipe-hint <?= empty($jobs) ? 'd-none' : '' ?>">
+      <span class="text-danger"><i class="bi bi-arrow-left me-1"></i>Swipe left to Decline</span>
+      <span class="text-muted d-none d-sm-inline">Drag card or use arrow keys</span>
+      <span class="text-success">Swipe right to Accept<i class="bi bi-arrow-right ms-1"></i></span>
     </div>
 
     <div id="swipeEmpty" class="hs-card p-4 <?= empty($jobs) ? '' : 'd-none' ?>">
@@ -149,8 +155,8 @@ document.addEventListener('DOMContentLoaded', () => {
     endpoint: HireSwipe.url('api/swipe.php'),
     onDetails: openDetails,
     renderCard: (j) => `
-      <div class="hs-swipe-stamp like">INTERESTED</div>
-      <div class="hs-swipe-stamp nope">SKIP</div>
+      <div class="hs-swipe-stamp like">ACCEPT</div>
+      <div class="hs-swipe-stamp nope">DECLINE</div>
       <div class="hs-swipe-hero">
         <div class="d-flex align-items-center gap-3">
           <img src="${esc(j.logo_url)}" alt="${esc(j.company_name)}" class="hs-logo hs-logo-lg bg-white p-1">
