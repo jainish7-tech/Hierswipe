@@ -406,8 +406,9 @@ a { text-decoration: none; color: inherit; }
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--hs-muted);
-  margin-top: 0.85rem;
-  padding: 0 0.5rem;
+  margin-top: 0.65rem;
+  padding: 0 0.75rem;
+  white-space: nowrap;
 }
 
 .hs-swipe-hero {
@@ -468,7 +469,7 @@ a { text-decoration: none; color: inherit; }
   justify-content: center;
   align-items: center;
   gap: 1.25rem;
-  margin-top: 1.25rem;
+  margin-top: 1rem;
 }
 .hs-action-circle {
   width: 68px;
